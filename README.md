@@ -116,13 +116,13 @@ Each sub-circuit uses static CMOS topology. PMOS transistors form the pull-up ne
 
 Three AND-type compound gates implement the three product terms. Their outputs are combined by an OR stage.
 
-![A > B schematic](docs/images/AgreaterB_%28LTSpice%29.png)
+![A > B schematic](docs/images/AgreaterB_%28LTspice%29.png)
 
 ### A < B (Static)
 
 By symmetry with the A > B circuit, the roles of A and B are swapped. It uses the same AND-OR compound-gate structure, with the final stage built as a NOR.
 
-![A < B schematic](docs/images/BgreaterA_%28LTSpice%29.png)
+![A < B schematic](docs/images/BgreaterA_%28LTspice%29.png)
 
 ### A = B (Complex Gate)
 
@@ -159,7 +159,7 @@ Transient analysis cycles through all 16 input combinations. The outputs match t
 
 | A > B | A < B | A = B |
 |:-----:|:-----:|:-----:|
-| ![A>B waveform](docs/images/AgreaterB_%28LTSpice%29%28Output%29.png) | ![A<B waveform](docs/images/BgreaterA_%28LTSpice%29%28Output%29.png) | ![A=B waveform](docs/images/AequalB_%28LTSpice%29%28Output%29.png) |
+| ![A>B waveform](docs/images/AgreaterB_%28LTspice%29%28Output%29.png) | ![A<B waveform](docs/images/BgreaterA_%28LTspice%29%28Output%29.png) | ![A=B waveform](docs/images/AequalB_%28LTspice%29%28Output%29.png) |
 
 ### Microwind Post-Layout (Vdd = 1.2 V)
 
