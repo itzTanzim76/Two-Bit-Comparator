@@ -116,25 +116,25 @@ Each sub-circuit uses static CMOS topology. PMOS transistors form the pull-up ne
 
 Three AND-type compound gates implement the three product terms. Their outputs are combined by an OR stage.
 
-![A > B schematic](docs/images/AgreaterB_%28LTspice%29.png)
+![A > B schematic](AgreaterB_%28LTSpice%29.png)
 
 ### A < B (Static)
 
 By symmetry with the A > B circuit, the roles of A and B are swapped. It uses the same AND-OR compound-gate structure, with the final stage built as a NOR.
 
-![A < B schematic](docs/images/BgreaterA_%28LTspice%29.png)
+![A < B schematic](BgreaterA_%28LTSpice%29.png)
 
 ### A = B (Complex Gate)
 
 The equality circuit combines both XNOR conditions in a **single complex static CMOS gate**. The PMOS pull-up uses parallel paths for each equality condition, and the NMOS pull-down uses the complementary series-parallel structure.
 
-![A = B schematic](docs/images/AequalB%28LTspice%29.png)
+![A = B schematic](AequalB%28LTspice%29.png)
 
 ### Input Stimulus
 
 Inputs are driven by pulse sources at 1.8 V (with inverters generating the complements) so that all 16 input combinations are cycled.
 
-![Input parameters](docs/images/Input%20Parameters.png)
+![Input parameters](Input%20Parameters.png)
 
 ## Physical Layout (Microwind)
 
@@ -149,7 +149,7 @@ The layouts were created with the **0.6 µm CMOS** rule set, using a standard-ce
 
 | A > B | B > A | A = B |
 |:-----:|:-----:|:-----:|
-| ![A>B layout](docs/images/AgreaterB_%28Microwind%29.png) | ![B>A layout](docs/images/BgreaterA_%28Microwind%29.png) | ![A=B layout](docs/images/AequalB%28Microwind%29.png) |
+| ![A>B layout](AgreaterB_%28Microwind%29.png) | ![B>A layout](BgreaterA_%28Microwind%29.png) | ![A=B layout](AequalB%28Microwind%29.png) |
 
 ## Simulation Results
 
@@ -159,7 +159,7 @@ Transient analysis cycles through all 16 input combinations. The outputs match t
 
 | A > B | A < B | A = B |
 |:-----:|:-----:|:-----:|
-| ![A>B waveform](docs/images/AgreaterB_%28LTspice%29%28Output%29.png) | ![A<B waveform](docs/images/BgreaterA_%28LTspice%29%28Output%29.png) | ![A=B waveform](docs/images/AequalB_%28LTspice%29%28Output%29.png) |
+| ![A>B waveform](AgreaterB_%28LTSpice%29%28Output%29.png) | ![A<B waveform](BgreaterA_%28LTSpice%29%28Output%29.png) | ![A=B waveform](AequalB_%28LTSpice%29%28Output%29.png) |
 
 ### Microwind Post-Layout (Vdd = 1.2 V)
 
@@ -167,7 +167,7 @@ The layout simulations confirm the same logic behavior. Propagation delays are v
 
 | A > B | B > A | A = B |
 |:-----:|:-----:|:-----:|
-| ![A>B Microwind](docs/images/AgreaterB_%28Microwind%29%28Output%29.png) | ![B>A Microwind](docs/images/BgreaterA_%28Microwind%29%28Output%29.png) | ![A=B Microwind](docs/images/AequalB_%28Microwind%29%28Output%29.png) |
+| ![A>B Microwind](AgreaterB_%28Microwind%29%28Output%29.png) | ![B>A Microwind](BgreaterA_%28Microwind%29%28Output%29.png) | ![A=B Microwind](AequalB_%28Microwind%29%28Output%29.png) |
 
 ## Simulation Parameters
 
@@ -185,20 +185,12 @@ The layout simulations confirm the same logic behavior. Propagation delays are v
 ```
 .
 ├── README.md
-├── docs/
-│   ├── EEE-4753_Project_Report.pdf
-│   └── images/                 # The 13 PNG figures referenced in this README
-├── ltspice/
-│   ├── AgreaterB.asc
-│   ├── BgreaterA.asc
-│   └── AequalB.asc
-└── microwind/
-    ├── AgreaterthanBV3.MSK
-    ├── BgreaterA.MSK
-    └── AequalB.MSK
+├── AgreaterB.asc                  # LTspice schematic (A > B)
+├── AequalB.MSK                    # Microwind layout (A = B)
+├── AgreaterthanBV3.MSK            # Microwind layout (A > B)
+├── BgreaterA.MSK                  # Microwind layout (B > A)
+└── *.png                          # Schematic, layout and waveform figures used in this README
 ```
-
-> Adjust the file names above to match the files you actually upload.
 
 ## How to Run
 
